@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohamed Maged Rashad</title>
+<link rel="canonical" href="https://mohamedmagededits.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohamedmagededits.github.io/">
+<meta property="og:title" content="Mohamed Maged Rashad">
+<meta property="og:description" content="Video editor and motion designer. 17 videos, one timeline.">
+<meta property="og:image" content="https://mohamedmagededits.github.io/thumb.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Video editor and motion designer. 17 videos, one timeline. Pick any clip.">
+<meta name="claude:search" content="Video editing portfolio and CV of Mohamed Maged Rashad. The first screen is a working edit timeline: a playhead sweeps across the name while a showreel plays, and each of the 17 clips opens a player. Below are the full work wall, the CV and the software he uses. Bold vermilion poster look. Also known as: showreel, editor portfolio, resume site.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#ff4a1f;--ink:#190806;--bone:#fff3ea;--mint:#7df5d6;--deep:#c42c08}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--red)}
+body{margin:0;background:var(--red);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Anybody,"Arial Black",sans-serif;margin:0;line-height:1;font-weight:850}
+p{margin:0}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:start}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dark :focus-visible,dialog :focus-visible{outline-color:var(--mint)}
+.wrap{padding-inline:max(16px,calc((100vw - 1360px)/2),3vw)}
+
+/* first screen */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(14px,2.4vh,28px);padding-top:clamp(16px,3vh,34px);overflow:clip}
+h1{font-size:clamp(56px,8.2vw,172px);line-height:.86;white-space:nowrap;font-weight:900;letter-spacing:-.01em}
+h1 .w{display:inline-block;white-space:nowrap;margin-inline-end:.26em}
+h1 .w:last-child{margin:0}
+h1 i{font-style:normal;display:inline-block;font-variation-settings:"wdth" 72}
+.stage{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);align-items:end}
+.role{font-size:clamp(30px,3.5vw,54px);font-variation-settings:"wdth" 88;max-width:11ch;text-wrap:balance}
+.stage p{max-width:36ch;margin-top:16px;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--ink);color:var(--bone);font-weight:650;text-decoration:none;border-radius:3px;transition:background .15s,color .15s}
+.btn:hover{background:var(--bone);color:var(--ink)}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--bone)}
+.monitor{position:relative;background:var(--ink);padding:10px 10px 0;border-radius:6px;justify-self:end;width:min(100%,calc((100svh - 390px)*16/9));min-width:min(100%,520px)}
+.monitor .pic{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:2px}
+.monitor video{width:100%;height:100%;object-fit:cover}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--bone);height:50px;font-size:15px;font-weight:600}
+.bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{min-width:76px;height:44px;text-align:end;color:var(--mint);flex:none}
+
+/* timeline */
+.tl{background:var(--ink);overflow-x:auto;scrollbar-width:none}
+.tl::-webkit-scrollbar{display:none}
+.track{position:relative;min-width:1050px;height:176px;background:
+ repeating-linear-gradient(90deg,#ffffff38 0 1px,transparent 1px calc(100%/68)) 0 0/100% 8px no-repeat,
+ linear-gradient(#ffffff14 0 0) 0 70px/100% 1px no-repeat,linear-gradient(#ffffff14 0 0) 0 121px/100% 1px no-repeat}
+.clip{position:absolute;width:calc(100%/17);height:48px;border-radius:3px;overflow:hidden;background:var(--c);transition:transform .16s}
+.clip img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:.6;mix-blend-mode:luminosity}
+.clip::after{content:"";position:absolute;inset:0;border-radius:3px;box-shadow:inset 0 0 0 2px var(--c)}
+.clip.on{transform:scale(1.1);z-index:2}.clip.on img,.clip:hover img{opacity:1;mix-blend-mode:normal}
+.head{position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--mint);z-index:3;pointer-events:none}
+.head::before{content:"";position:absolute;top:0;left:-8px;border:9.5px solid transparent;border-top:13px solid var(--mint)}
+#beam{position:absolute;top:0;bottom:176px;left:0;width:3px;background:var(--mint);pointer-events:none;z-index:0}
+.hero>.wrap{position:relative;z-index:1}
+
+/* work */
+.work{background:var(--bone);padding-block:clamp(56px,8vw,120px)}
+.work h2,.cv h2{font-size:clamp(38px,6vw,88px);font-variation-settings:"wdth" 118;text-wrap:balance}
+.grp{margin-top:clamp(48px,6vw,88px)}
+.grp>h3{font-size:clamp(24px,2.6vw,36px);font-variation-settings:"wdth" 100;border-top:4px solid var(--ink);padding-top:14px;display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+.grp>h3 small{font:500 16px "Instrument Sans",sans-serif;text-align:end}
+.row{display:flex;gap:18px;margin-top:22px;align-items:flex-start}
+.card{flex:var(--r) var(--r) 0;display:block}
+.pic{position:relative}
+.card .pic{display:block;aspect-ratio:var(--r);overflow:hidden;background:var(--ink);border-radius:4px}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.04)}
+.len{position:absolute;right:10px;bottom:10px;background:var(--ink);color:var(--bone);font-size:14px;font-weight:600;line-height:1;padding:7px 9px;border-radius:2px;font-variant-numeric:tabular-nums}
+.card b{display:block;font:800 clamp(19px,1.75vw,25px)/1.08 Anybody,"Arial Black",sans-serif;font-variation-settings:"wdth" 84;margin-top:14px;transition:font-variation-settings .3s;text-wrap:balance}
+.card:hover b{color:var(--deep)}
+.card em{display:block;font-style:normal;font-size:15.5px;line-height:1.45;margin-top:7px;max-width:48ch}
+
+/* cv */
+.cv{padding-block:clamp(56px,8vw,120px)}
+.facts{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:clamp(20px,4vw,60px);margin-top:clamp(28px,4vw,56px);align-items:end}
+.facts .big{font-size:clamp(110px,19vw,290px);line-height:.74;font-variation-settings:"wdth" 130;font-weight:900}
+.facts div:nth-child(2) .big{font-size:clamp(80px,10vw,150px);font-variation-settings:"wdth" 80}
+.facts div:nth-child(3) .big{font-size:clamp(34px,4vw,60px);line-height:.95;font-variation-settings:"wdth" 84}
+.facts p{margin-top:20px;font-weight:600;font-size:18px}
+.tools{background:var(--ink);color:var(--bone)}
+.tool{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:8px 40px;align-items:center;padding-block:clamp(22px,3vw,40px);border-bottom:1px solid #fff3ea38}
+.tool:last-child{border:0}
+.tool h3{font-size:clamp(28px,5vw,76px);font-variation-settings:"wdth" 70;transition:font-variation-settings .45s cubic-bezier(.2,.8,.2,1),color .2s}
+.tool:hover h3{font-variation-settings:"wdth" 112;color:var(--mint)}
+.tool p{max-width:46ch}
+.end{background:var(--mint);padding-block:clamp(60px,9vw,130px)}
+.end h2{font-size:clamp(40px,8vw,124px);font-variation-settings:"wdth" 104;max-width:13ch;line-height:.92;text-wrap:balance}
+.end p{font-size:20px;max-width:44ch;margin:24px 0 28px}
+footer{background:var(--mint);padding-block:0 28px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+
+/* player */
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;margin:0;padding:clamp(14px,2.4vw,34px);background:var(--ink);color:var(--bone);overflow:auto}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,350px);gap:clamp(18px,3vw,48px);align-items:center}
+.screen{height:calc(100dvh - 2*clamp(14px,2.4vw,34px));display:grid;place-items:center;position:relative}
+.screen video,.screen img{max-width:100%;max-height:100%;border-radius:4px;background:#000}
+.screen .btn{position:absolute;bottom:28px;background:var(--mint);color:var(--ink)}
+.info h2{font-size:clamp(28px,2.9vw,42px);font-variation-settings:"wdth" 88;text-wrap:balance}
+.info p{margin-top:14px}
+.info small{display:block;font-size:15px;margin-top:14px;color:#ffd9c8}
+.info nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.info nav>*{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:3px;box-shadow:inset 0 0 0 2px #fff3ea66;font-weight:600;text-decoration:none}
+.info nav>*:hover{background:var(--bone);color:var(--ink)}
+.info nav .x{background:var(--red);color:var(--ink);box-shadow:none}
+
+@media(max-width:860px){
+ .hero{min-height:0}
+ h1{font-size:19vw;white-space:normal}
+ h1 .w{display:block;margin:0}
+ .stage{grid-template-columns:minmax(0,1fr);align-items:start}
+ .monitor{order:-1;width:100%;min-width:0}
+ .role{max-width:none}
+ .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+ .card.wide,.card.solo{grid-column:1/-1}
+ .card.solo .pic{aspect-ratio:1}
+ .facts,.tool{grid-template-columns:minmax(0,1fr)}
+ .facts{gap:40px}
+ .grp>h3{display:block}.grp>h3 small{display:block;text-align:start;margin-top:8px}
+ dialog[open]{display:block}
+ .screen{height:auto;min-height:40vh}.screen video,.screen img{max-height:66dvh}
+ .info{padding-top:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="s-top">
+  <div id="beam"></div>
+  <div class="wrap"><h1 aria-label="Mohamed Maged Rashad">Mohamed Maged Rashad</h1></div>
+  <div class="wrap stage">
+    <div>
+      <div class="big role">Video editor and motion designer</div>
+      <p>Five years cutting football, gaming and brand videos, built to be watched to the end. The timeline below is my work. Pick any clip.</p>
+      <div class="acts"><button class="btn" data-go="s-work">See all 17 videos</button><button class="btn alt" data-go="s-cv">Read my CV</button></div>
+    </div>
+    <div class="monitor">
+      <button class="pic" id="mon" aria-label="Open the clip now playing"><video id="reel" src="v/reel.mp4" poster="p/reel.jpg" muted loop playsinline preload="auto"></video></button>
+      <div class="bar"><span id="now">Showreel</span><button id="pp">Pause</button></div>
+    </div>
+  </div>
+  <div class="tl dark" id="tl"><div class="track" id="track"><div class="head" id="head"></div></div></div>
+</header>
+
+<main>
+<section class="work" id="s-work"><div class="wrap">
+  <h2>Every cut has a reason to keep watching</h2>
+  <div id="wall"></div>
+</div></section>
+
+<section class="cv" id="s-cv"><div class="wrap">
+  <h2>The person behind the timeline</h2>
+  <div class="facts">
+    <div><div class="big">5</div><p>years of video editing</p></div>
+    <div><div class="big">23</div><p>years old</p></div>
+    <div><div class="big">Computer Science</div><p>student, editing alongside the degree</p></div>
+  </div>
+</div></section>
+
+<section class="tools dark"><div class="wrap">
+  <div class="tool"><h3>Adobe Premiere Pro</h3><p>Where the story gets its pace: structure, rhythm, sound and captions that land on the word.</p></div>
+  <div class="tool"><h3>Adobe After Effects</h3><p>Where it starts moving: animated titles, graphics and the details that make a frame feel designed.</p></div>
+  <div class="tool"><h3>DaVinci Resolve</h3><p>Where it gets its mood: colour correction and grading, so every shot belongs to the same film.</p></div>
+</div></section>
+
+<section class="end" id="s-contact"><div class="wrap">
+  <h2>Your footage could be clip&nbsp;18</h2>
+  <p>Reply to the message this link came with and tell me what you are making. I will take it from there.</p>
+  <button class="btn" data-go="s-top">Back to the timeline</button>
+</div></section>
+</main>
+<footer class="wrap"><span>Mohamed Maged Rashad</span><span>Video editor and motion designer</span></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="screen" id="screen"></div>
+  <div class="info"><h2 id="dt"></h2><p id="dd"></p><small id="dn"></small>
+    <nav><button id="prev">Previous</button><button id="next">Next</button><a id="full" target="_blank" rel="noopener">Original on Google Drive</a><button class="x" id="close">Close</button></nav></div>
+</dialog>
+
+<script>
+{
+// n: file number, w: 16:9, s: length in seconds, cut: seconds shown here when shorter than the original, ext: plays on Google Drive only
+const V={
+ 1:{t:'Lose Tomorrow, Shave It All',d:'A Real Madrid fan bets his hair on one match, then has to face the camera. Zooms, cutaways and black-and-white beats carry the drama.',w:1,s:882,cut:105,g:'1sK4DGbURBAJOMncliUdnoHNNLsOcrcx2',k:'shave-it-all'},
+ 6:{t:'One Night Decides the Ballon d’Or',d:'Yamal, Dembélé and Mbappé, three favourites and one semi-final, told at the speed of breaking news.',s:60,g:'17T0eUY6QsFLDIwRi_zyWByxNv_Gv36DT',k:'ballon-dor'},
+ 5:{t:'Sixteen Flags, One Prophet',d:'The whole AFCON knockout bracket called out loud, with every flag landing on its cue.',s:69,g:'1PKa5FXtBV2p9Sj4xhp5rgGeNbXyASY7C',k:'afcon-bracket'},
+ 2:{t:'Mbappé, You Broke My Heart',d:'A football love story gone wrong, opening on a stadium drained of all its colour.',w:1,s:279,ext:1,g:'1vodw_DFFqz6wFDAz7hXaYN-3gGT6f0fR',k:'mbappe'},
+ 10:{t:'Your Next Post Could Win $3,000',d:'An AFCON 2025 contest explained tap by tap, clear enough to enter while you watch.',s:32,g:'1Afx8yb-4fusd6qMD4u4NN4TKF9ViaeiR',k:'afcon-contest'},
+ 8:{t:'FC 26: Out Before It’s Out',d:'Four leaks, new Icons and pre-order secrets, with a visual for every claim.',s:149,g:'1yq3GTfpB6nyC4UxKZyS446mr6rWHn5-0',k:'fc26-leaks'},
+ 17:{t:'The Hole in Every 4-3-1-2',d:'An animated tactics board shows exactly where the shape breaks, and how to close it.',w:1,s:314,cut:105,g:'1iVa141Lafd3J3qOcu8r6Zw8I2nNWhKYe',k:'tactics'},
+ 11:{t:'Pick a Side: Formation War',d:'Two formations, one line of players and a live score that climbs with every vote.',s:16,g:'1UZHo19IBcDaiDXDcn7zcAk38WecI4Tm-',k:'formation-war'},
+ 14:{t:'The Rudest Sales Pitch Ever',d:'He sells the academy by roasting the friend beside him. Reaction cuts land every punchline.',s:57,g:'1ZFlgmQSnvxvYr_RnGO70x20lHHDCHsey',k:'rudest-pitch'},
+ 16:{t:'Freeze. This Is Where He Scores',d:'FC gameplay paused, labelled and explained at the exact second the goal is decided.',w:1,s:432,cut:105,g:'1ctN8tPdMzVN2tdk2pAp7ZGyqEWGNEFMk',k:'freeze'},
+ 12:{t:'Name Your Playmaker. Go.',d:'The mic moves, the answer drops, the player card snaps in above it.',s:18,g:'1_wKSiV5QtZe3-gKZPJAY6ryw3eOEs4qZ',k:'playmaker'},
+ 13:{t:'Midfield General, One Answer Only',d:'Quick-fire picks for the best centre mid, each stamped with its card.',s:21,g:'1WB79kUIu0wMXhapTkeO8CqFfl9dfdBiS',k:'midfield'},
+ 7:{t:'Football With No Referee',d:'Rematch sold in 44 seconds: no fouls, no rules and a promo code you remember.',s:44,g:'1IZMP05h8W_Y9YnL5jHna4Z5klVhXqw4k',k:'no-referee'},
+ 9:{t:'F1: Cinema at Full Throttle',d:'The story behind the F1 film, cut to feel as quick as its cars.',s:81,g:'1w6aqxwyzjPH_emlFFwOFRRWMTsBsUxS8',k:'f1'},
+ 15:{t:'A Garden Full of Makers',d:'Power of Art: hands, colour and craft under the palm trees, told without rushing.',s:63,g:'1UFVLIfyo7RKMUl96s1Ii2PqxzuOhbaIj',k:'makers'},
+ 4:{t:'Glow Box: Lights On',d:'A small room, a wooden desk and a story that starts in black and white.',s:187,ext:1,g:'1okh3z1Rv8YNal9Cfpc-hM2obcyAeo4S_',k:'glow-box'},
+ 3:{t:'Same Shot, Different Planet',d:'Before and after on one screen, with the timeline that made the difference.',s:50,ext:1,g:'19wMOMnsyRXxzQJNyOUzopIKqs4yr62YE',k:'before-after'}
+};
+const order=[1,6,5,2,10,8,17,11,14,16,12,13,7,9,15,4,3];
+const groups=[
+ ['Football talk','Opinion, drama and news for fans',[[1,6,5],[2,10,8]]],
+ ['Gamineers Academy','Coaching and social content for FC players',[[17,11,14],[16,12,13]]],
+ ['Beyond the pitch','Promos, film, culture and craft',[[7,9,15,4,3]]]
+];
+const $=i=>document.getElementById(i), pad=n=>String(n).padStart(2,'0'), mmss=s=>Math.floor(s/60)+':'+pad(s%60);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, hover=matchMedia('(hover:hover)').matches;
+const N=order.length, colors=['#ff8f6e','#7df5d6','#ffc9b0'];
+const tones=n=>[1,6,5,2,10,8].includes(n)?colors[0]:[17,11,14,16,12,13].includes(n)?colors[1]:colors[2];
+
+// work wall
+$('wall').innerHTML=groups.map(([h,sub,rows])=>`<div class="grp"><h3>${h}<small>${sub}</small></h3>${rows.map(r=>`<div class="row">${r.map((n,i)=>{const v=V[n];return `<button class="card${v.w?' wide':''}${r.length%2&&!v.w&&i==r.length-1&&!V[r[0]].w?' solo':''}" data-n="${n}" style="--r:${v.w?1.7778:.5625}"><span class="pic"><img src="p/${pad(n)}.jpg" alt="" loading="lazy"><span class="len">${mmss(v.s)}</span></span><b>${v.t}</b><em>${v.d}</em></button>`}).join('')}</div>`).join('')}</div>`).join('');
+
+// timeline
+$('track').insertAdjacentHTML('beforeend',order.map((n,i)=>`<button class="clip" data-n="${n}" data-i="${i}" aria-label="Play ${V[n].t}" style="left:${i/N*100}%;top:${[16,67,118][[0,1,2,1][i%4]]}px;--c:${tones(n)}"><img src="p/${pad(n)}.jpg" alt=""></button>`).join(''));
+const clips=[...document.querySelectorAll('.clip')], reel=$('reel'), tl=$('tl');
+
+// the name: letters widen as the playhead passes over them
+const h1=document.querySelector('h1');
+h1.innerHTML=h1.textContent.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join('');
+const words=[...h1.children].map(w=>[...w.children]);
+let one=true, last=-1;
+// size the name so its widest moment still fits the screen
+const layout=()=>{
+  one=innerWidth>860; h1.style.fontSize="";
+  const room=h1.parentElement.clientWidth-2*parseFloat(getComputedStyle(h1.parentElement).paddingLeft);
+  let most=0;
+  for(const p of [.1,.3,.5,.7,.9]){paint(p);const ws=words.map(w=>w.reduce((s,el)=>s+el.getBoundingClientRect().width,0)),em=parseFloat(getComputedStyle(h1).fontSize);most=Math.max(most,one?ws.reduce((x,y)=>x+y)+em*.52:Math.max(...ws))}
+  h1.style.fontSize=parseFloat(getComputedStyle(h1).fontSize)*room/most*.985+"px";
+};
+function paint(p){
+  const total=words.reduce((a,w)=>a+w.length,0); let k=0;
+  words.forEach(w=>{w.forEach((el,j)=>{
+    const c=one?(k+.5)/total:(j+.5)/w.length, x=(c-p)/(one?.13:.26);
+    el.style.fontVariationSettings=`"wdth" ${(62+88*Math.exp(-x*x)).toFixed(1)}`; k++;
+  })});
+  const W=$('track').offsetWidth, x=p*W;
+  $('head').style.transform=`translateX(${x}px)`;
+  $('beam').style.transform=`translateX(${x-tl.scrollLeft}px)`;
+  const i=Math.min(N-1,Math.floor(p*N));
+  if(i!==last){clips[last]?.classList.remove('on');clips[i].classList.add('on');last=i;$('now').textContent=V[order[i]].t}
+}
+const at=()=>Math.min(.999,reel.currentTime/(reel.duration||22.1));
+let seen=true;
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;seen&&want&&!$('dlg').open?play():reel.pause()});
+let want=!calm;
+const play=()=>reel.play().catch(()=>{});
+const label=()=>{$('pp').textContent=want?'Pause':'Play'};
+function tick(){
+  if(seen&&!$('dlg').open){
+    const p=at(); paint(p);
+    if(!one&&want&&!touching){const m=tl.scrollWidth-tl.clientWidth;tl.scrollLeft=Math.max(0,Math.min(m,p*tl.scrollWidth-tl.clientWidth/2))}
+  }
+  requestAnimationFrame(tick);
+}
+let touching=false;
+tl.addEventListener('pointerdown',()=>{touching=true});
+addEventListener('pointerup',()=>setTimeout(()=>touching=false,2500));
+addEventListener('pointercancel',()=>setTimeout(()=>touching=false,2500));
+$('pp').onclick=()=>{want=!want;want?play():reel.pause();label()};
+$('mon').onclick=()=>open(order[Math.max(0,last)]);
+if(hover)clips.forEach(c=>c.addEventListener('pointerenter',()=>{reel.currentTime=(+c.dataset.i+.05)/N*(reel.duration||22.1)}));
+
+// hover preview on the wall
+if(hover&&!calm)document.querySelectorAll('.card').forEach(c=>{
+  const n=+c.dataset.n; if(V[n].ext)return; let v,t;
+  c.addEventListener('pointerenter',()=>{t=setTimeout(()=>{v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.src=`v/${pad(n)}.mp4#t=${Math.round((V[n].cut||V[n].s)*.2)}`;v.style.opacity=0;v.onplaying=()=>{v&&(v.style.opacity=1)};c.querySelector('.pic').insertBefore(v,c.querySelector('.len'));v.play().catch(()=>{})},180)});
+  c.addEventListener('pointerleave',()=>{clearTimeout(t);if(v){v.pause();v.removeAttribute('src');v.load();v.remove();v=null}});
+});
+
+// player
+let cur=null;
+const dlg=$('dlg');
+function open(n){
+  cur=n; const v=V[n], url=`https://drive.google.com/file/d/${v.g}/view`;
+  reel.pause();
+  $('screen').innerHTML=v.ext?`<img src="p/${pad(n)}.jpg" alt=""><a class="btn" target="_blank" rel="noopener" href="${url}">Watch on Google Drive</a>`:`<video src="v/${pad(n)}.mp4" poster="p/${pad(n)}.jpg" controls autoplay playsinline></video>`;
+  $('dt').textContent=v.t; $('dd').textContent=v.d;
+  $('dn').textContent=v.cut?`You are watching the opening ${mmss(v.cut)} of ${mmss(v.s)}. The full video is on Google Drive.`:`Length ${mmss(v.s)}`;
+  $('full').href=url; $('full').textContent=v.cut?'Full video on Google Drive':'Original on Google Drive'; $('full').hidden=!!v.ext; $('full').style.display=v.ext?'none':'';
+  if(!dlg.open)dlg.showModal(); dlg.scrollTop=0;
+}
+const step=d=>open(order[(order.indexOf(cur)+d+N)%N]);
+$('next').onclick=()=>step(1); $('prev').onclick=()=>step(-1); $('close').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{$('screen').innerHTML='';if(want&&seen)play()});
+dlg.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)open(+b.dataset.n)});
+// buttons scroll without touching the address, so a copied link always opens at the top
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>$(b.dataset.go).scrollIntoView({behavior:calm?'auto':'smooth'}));
+try{history.scrollRestoration='manual'}catch{}
+scrollTo(0,0);
+
+layout(); addEventListener('resize',layout); document.fonts?.ready.then(layout); label(); io.observe(document.querySelector('.hero')); tick();
+}
+</script>
+</body>
+</html>
