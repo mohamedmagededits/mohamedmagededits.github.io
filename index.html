@@ -107,7 +107,7 @@ footer{background:var(--end);color:var(--efg);padding-block:0 28px;font-weight:6
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;margin:0;padding:clamp(14px,2.4vw,34px);background:var(--panel);color:var(--pfg);overflow:auto}
 dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,350px);gap:clamp(18px,3vw,48px);align-items:center}
 .screen{height:calc(100dvh - 2*clamp(14px,2.4vw,34px));display:grid;place-items:center;position:relative}
-.screen video,.screen img{max-width:100%;max-height:100%;border-radius:4px;background:#000}
+.screen video,.screen img{max-width:100%;max-height:calc(100dvh - 2*clamp(14px,2.4vw,34px));border-radius:4px;background:#000}
 .screen .btn{position:absolute;bottom:28px;background:var(--acc);color:var(--afg)}
 .info h2{font-size:clamp(28px,2.9vw,42px);font-variation-settings:"wdth" 88;text-wrap:balance}
 .info p{margin-top:14px}
