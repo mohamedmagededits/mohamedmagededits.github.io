@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Video editor and motion designer. 17 videos, one timeline. Pick any clip.">
-<meta name="claude:search" content="Video editing portfolio and CV of Mohamed Maged Rashad. The first screen is a working edit timeline: a playhead sweeps across the name while a showreel plays, and each of the 17 clips opens a player. Below are the full work wall, the CV and the software he uses. Bold vermilion poster look. Also known as: showreel, editor portfolio, resume site.">
+<meta name="claude:search" content="Video editing portfolio and CV of Mohamed Maged Rashad. The first screen is a working edit timeline: a playhead sweeps across the name while a showreel plays, and each of the 17 clips opens a player. Below are the full work wall, the CV, the software he uses and a WhatsApp message builder for getting in touch. Bold vermilion poster look. Also known as: showreel, editor portfolio, resume site.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
@@ -133,6 +133,29 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,350px
  .screen{height:auto;min-height:40vh}.screen video,.screen img{max-height:66dvh}
  .info{padding-top:18px}
 }
+/* whatsapp */
+.end .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+.end h2{font-size:clamp(40px,6.6vw,104px)}
+.chat{background:var(--ink);color:var(--bone);border-radius:10px;padding:clamp(18px,2vw,28px)}
+.who{display:flex;align-items:center;gap:12px;font-weight:650;padding-bottom:16px;border-bottom:1px solid #fff3ea30}
+.who span{flex:none;width:46px;height:46px;border-radius:50%;background:var(--red);color:var(--ink);display:grid;place-items:center;font:900 18px Anybody,sans-serif}
+.who small{display:block;font-weight:500;font-size:15px;color:#ffd9c8}
+.chat fieldset{border:0;margin:18px 0 0;padding:0}
+.chat legend{padding:0;margin-bottom:10px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:22px;box-shadow:inset 0 0 0 2px #fff3ea59;font-weight:600;font-size:16px}
+.chips button:hover{box-shadow:inset 0 0 0 2px var(--mint)}
+.chips button[aria-pressed=true]{background:var(--bone);color:var(--ink);box-shadow:none}
+.bubble{position:relative;margin:22px 8px 20px clamp(16px,8%,48px);background:var(--mint);color:var(--ink);padding:14px 16px;border-radius:14px 14px 0 14px;font-size:17px;line-height:1.45;min-height:78px}
+.bubble::after{content:"";position:absolute;right:-9px;bottom:0;border:5px solid transparent;border-bottom-color:var(--mint);border-left-color:var(--mint)}
+.chat .send{display:flex;justify-content:center;background:var(--red);color:var(--ink);min-height:56px;font-size:18px}
+.chat .send:hover{background:var(--bone)}
+.num{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-variant-numeric:tabular-nums}
+.num button{min-height:44px;color:var(--mint);font-weight:600}
+#wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:18px;z-index:5;background:var(--ink);color:var(--mint);border-radius:24px 24px 0 24px;box-shadow:0 0 0 3px var(--bone);transition:transform .25s,visibility .25s}
+#wa:hover{background:var(--mint);color:var(--ink)}
+#wa.off{transform:translateY(90px);visibility:hidden}
+@media(max-width:860px){.end .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -176,11 +199,21 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,350px
 </div></section>
 
 <section class="end" id="s-contact"><div class="wrap">
-  <h2>Your footage could be clip&nbsp;18</h2>
-  <p>Reply to the message this link came with and tell me what you are making. I will take it from there.</p>
-  <button class="btn" data-go="s-top">Back to the timeline</button>
+  <div>
+    <h2>Your footage could be clip&nbsp;18</h2>
+    <p>Tell me what you are making. The message writes itself, and it lands straight on my WhatsApp.</p>
+    <button class="btn alt" data-go="s-top">Back to the timeline</button>
+  </div>
+  <div class="chat dark">
+    <div class="who"><span aria-hidden="true">MM</span><div>Mohamed Maged<small>Video editor on WhatsApp</small></div></div>
+    <fieldset><legend>I need a</legend><div class="chips" id="need"><button type="button" aria-pressed="true">Reel</button><button type="button" aria-pressed="false">YouTube video</button><button type="button" aria-pressed="false">Promo ad</button><button type="button" aria-pressed="false">Motion graphics video</button><button type="button" aria-pressed="false">Something else</button></div></fieldset>
+    <div class="bubble" id="msg" aria-live="polite">Hi Mohamed, I watched your portfolio and I need a reel. Can we talk?</div>
+    <a class="btn send" id="send" target="_blank" rel="noopener" href="https://wa.me/201229851474?text=Hi%20Mohamed%2C%20I%20watched%20your%20portfolio%20and%20I%20need%20a%20reel.%20Can%20we%20talk%3F">Send on WhatsApp</a>
+    <div class="num"><span>+20 122 985 1474</span><button type="button" id="copy">Copy number</button></div>
+  </div>
 </div></section>
 </main>
+<a class="btn off" id="wa" target="_blank" rel="noopener" href="https://wa.me/201229851474?text=Hi%20Mohamed%2C%20I%20watched%20your%20portfolio.%20Can%20we%20talk%3F">WhatsApp me</a>
 <footer class="wrap"><span>Mohamed Maged Rashad</span><span>Video editor and motion designer</span></footer>
 
 <dialog id="dlg" aria-labelledby="dt">
@@ -303,6 +336,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>$(b.dataset.go).scrollIntoView({behavior:calm?'auto':'smooth'}));
 try{history.scrollRestoration='manual'}catch{}
 scrollTo(0,0);
+
+// whatsapp: the chosen chip writes the message
+$('need').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  for(const x of $('need').children)x.setAttribute('aria-pressed',x===b);
+  const k=b.textContent, what={'Reel':'a reel','YouTube video':'a YouTube video','Promo ad':'a promo ad','Motion graphics video':'a motion graphics video'}[k];
+  const m=what?`Hi Mohamed, I watched your portfolio and I need ${what}. Can we talk?`:'Hi Mohamed, I watched your portfolio and I have a project in mind. Can we talk?';
+  $('msg').textContent=m; $('send').href='https://wa.me/201229851474?text='+encodeURIComponent(m)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('+201229851474');$('copy').textContent='Copied'}catch{$('copy').textContent='Select the number to copy'}setTimeout(()=>$('copy').textContent='Copy number',2000)};
+const inView=new Set(), waIo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?inView.add(e.target):inView.delete(e.target));$('wa').classList.toggle('off',inView.size>0)});
+waIo.observe($('s-top')); waIo.observe($('s-contact'));
 
 layout(); addEventListener('resize',layout); document.fonts?.ready.then(layout); label(); io.observe(document.querySelector('.hero')); tick();
 }
