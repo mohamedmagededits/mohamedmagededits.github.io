@@ -329,7 +329,7 @@ function open(n){
 }
 const step=d=>open(order[(order.indexOf(cur)+d+N)%N]);
 $('next').onclick=()=>step(1); $('prev').onclick=()=>step(-1); $('close').onclick=()=>dlg.close();
-dlg.addEventListener('close',()=>{$('screen').innerHTML='';if(want&&seen)play()});
+dlg.addEventListener('close',()=>{if(dlg.open)return;$('screen').innerHTML='';if(want&&seen)play()});
 dlg.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)open(+b.dataset.n)});
 // buttons scroll without touching the address, so a copied link always opens at the top
