@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Video editor and motion designer. 17 videos, one timeline. Pick any clip.">
-<meta name="claude:search" content="Video editing portfolio and CV of Mohamed Maged Rashad. The first screen is a working edit timeline: a playhead sweeps across the name while a showreel plays, and each of the 17 clips opens a player. Below are the full work wall, the CV, the software he uses and a WhatsApp message builder for getting in touch. Dark stadium green with floodlight lime. Also known as: showreel, editor portfolio, resume site.">
+<meta name="claude:search" content="Video editing portfolio and CV of Mohamed Maged Rashad. The first screen is a working edit timeline: a playhead fills in the name as a showreel plays, and each of the 17 clips opens a player. Below are the full work wall, the CV, the software he uses and a WhatsApp message builder for getting in touch. Dark stadium green with floodlight lime. Also known as: showreel, editor portfolio, resume site.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,8 @@ a{color:inherit}
 h1{font-size:clamp(56px,8.2vw,172px);line-height:.86;white-space:nowrap;font-weight:900;letter-spacing:-.01em}
 h1 .w{display:inline-block;white-space:nowrap;margin-inline-end:.26em}
 h1 .w:last-child{margin:0}
-h1 i{font-style:normal;display:inline-block;font-variation-settings:"wdth" 72}
+/* the padding leaves room for the g, so the clipped paint never cuts it */
+h1 i{font-style:normal;display:inline-block;font-variation-settings:"wdth" 80;padding-block:.16em .24em;margin-block:-.16em -.24em;color:transparent;background:linear-gradient(var(--fg) 0 0);-webkit-background-clip:text;background-clip:text}
 .stage{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);align-items:end}
 .role{font-size:clamp(30px,3.5vw,54px);font-variation-settings:"wdth" 88;max-width:11ch;text-wrap:balance}
 .stage p{max-width:36ch;margin-top:16px;font-size:18px}
@@ -262,25 +263,26 @@ $('wall').innerHTML=groups.map(([h,sub,rows])=>`<div class="grp"><h3>${h}<small>
 $('track').insertAdjacentHTML('beforeend',order.map((n,i)=>`<button class="clip" data-n="${n}" data-i="${i}" aria-label="Play ${V[n].t}" style="left:${i/N*100}%;top:${[16,67,118][[0,1,2,1][i%4]]}px;--c:${tones(n)}"><img src="p/${pad(n)}.jpg" alt=""></button>`).join(''));
 const clips=[...document.querySelectorAll('.clip')], reel=$('reel'), tl=$('tl');
 
-// the name: letters widen as the playhead passes over them
+// the name: dim at first, then filled in step with the playhead
 const h1=document.querySelector('h1');
 h1.innerHTML=h1.textContent.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join('');
-const words=[...h1.children].map(w=>[...w.children]);
-let one=true, last=-1;
-// size the name so its widest moment still fits the screen
+const words=[...h1.children].map(w=>[...w.children]), letters=words.flat();
+let one=true, last=-1, box=[];
+// size the name to the screen, then note the span of each letter on the playhead's 0..1 scale
 const layout=()=>{
   one=innerWidth>860; h1.style.fontSize="";
   const room=h1.parentElement.clientWidth-2*parseFloat(getComputedStyle(h1.parentElement).paddingLeft);
-  let most=0;
-  for(const p of [.1,.3,.5,.7,.9]){paint(p);const ws=words.map(w=>w.reduce((s,el)=>s+el.getBoundingClientRect().width,0)),em=parseFloat(getComputedStyle(h1).fontSize);most=Math.max(most,one?ws.reduce((x,y)=>x+y)+em*.52:Math.max(...ws))}
-  h1.style.fontSize=parseFloat(getComputedStyle(h1).fontSize)*room/most*.985+"px";
+  const ws=words.map(w=>w.reduce((s,el)=>s+el.getBoundingClientRect().width,0)), em=parseFloat(getComputedStyle(h1).fontSize);
+  h1.style.fontSize=em*room/(one?ws.reduce((x,y)=>x+y)+em*.52:Math.max(...ws))*.985+"px";
+  // one line: true screen position, so the fill meets the playhead; stacked lines: reading order
+  const W=$('track').offsetWidth;
+  box=letters.map((el,k)=>{if(!one)return[k/letters.length,(k+1)/letters.length];const b=el.getBoundingClientRect();return[b.left/W,b.right/W]});
 };
 function paint(p){
-  const total=words.reduce((a,w)=>a+w.length,0); let k=0;
-  words.forEach(w=>{w.forEach((el,j)=>{
-    const c=one?(k+.5)/total:(j+.5)/w.length, x=(c-p)/(one?.13:.26);
-    el.style.fontVariationSettings=`"wdth" ${(62+88*Math.exp(-x*x)).toFixed(1)}`; k++;
-  })});
+  // full at the very start, so the loop fades back instead of snapping
+  const dim=`color-mix(in srgb,var(--fg) ${(p<.05?100-76*p/.05:24).toFixed(1)}%,transparent)`;
+  letters.forEach((el,k)=>{const [l,r]=box[k], t=(p-l)/(r-l)*100;
+    el.style.backgroundImage=`linear-gradient(90deg,var(--fg) ${(t-1.2/(r-l)).toFixed(1)}%,${dim} ${t.toFixed(1)}%)`});
   const W=$('track').offsetWidth, x=p*W;
   $('head').style.transform=`translateX(${x}px)`;
   $('beam').style.transform=`translateX(${x-tl.scrollLeft}px)`;
@@ -293,9 +295,14 @@ const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;seen&&want&&!$('d
 let want=!calm;
 const play=()=>reel.play().catch(()=>{});
 const label=()=>{$('pp').textContent=want?'Pause':'Play'};
-function tick(){
+// the video clock ticks only 25-30 times a second; glide between its ticks
+let soft=0, t0=0;
+function tick(now=0){
+  const dt=Math.min(.5,(now-t0)/1000); t0=now;
   if(seen&&!$('dlg').open){
-    const p=at(); paint(p);
+    if(!reel.paused&&reel.readyState>2)soft+=dt/(reel.duration||22.1);
+    const v=at(), gap=v-soft; soft=Math.abs(gap)>.5?v:soft+gap*(1-Math.exp(-dt*(Math.abs(gap)>.02?10:3)));
+    const p=Math.min(.999,Math.max(0,soft)); paint(p);
     if(!one&&want&&!touching){const m=tl.scrollWidth-tl.clientWidth;tl.scrollLeft=Math.max(0,Math.min(m,p*tl.scrollWidth-tl.clientWidth/2))}
   }
   requestAnimationFrame(tick);
