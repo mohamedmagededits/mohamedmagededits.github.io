@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Video editor and motion designer. 17 videos, one timeline. Pick any clip.">
-<meta name="claude:search" content="Video editing portfolio and CV of Mohamed Maged Rashad. The first screen is a working edit timeline: a playhead fills in the name as a showreel plays, and each of the 17 clips opens a player. Below are the full work wall, the CV, the software he uses and a WhatsApp message builder for getting in touch. Dark stadium green with floodlight lime. Also known as: showreel, editor portfolio, resume site.">
+<meta name="claude:search" content="Video editing portfolio and CV of Mohamed Maged Rashad. The first screen is a working edit timeline: a playhead reveals the name as a showreel plays, and each of the 17 clips opens a player. Below are the full work wall, the CV, the software he uses and a WhatsApp message builder for getting in touch. Dark stadium green with floodlight lime. Also known as: showreel, editor portfolio, resume site.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
@@ -263,7 +263,7 @@ $('wall').innerHTML=groups.map(([h,sub,rows])=>`<div class="grp"><h3>${h}<small>
 $('track').insertAdjacentHTML('beforeend',order.map((n,i)=>`<button class="clip" data-n="${n}" data-i="${i}" aria-label="Play ${V[n].t}" style="left:${i/N*100}%;top:${[16,67,118][[0,1,2,1][i%4]]}px;--c:${tones(n)}"><img src="p/${pad(n)}.jpg" alt=""></button>`).join(''));
 const clips=[...document.querySelectorAll('.clip')], reel=$('reel'), tl=$('tl');
 
-// the name: dim at first, then filled in step with the playhead
+// the name: hidden at first, revealed by the playhead
 const h1=document.querySelector('h1');
 h1.innerHTML=h1.textContent.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join('');
 const words=[...h1.children].map(w=>[...w.children]), letters=words.flat();
@@ -279,8 +279,8 @@ const layout=()=>{
   box=letters.map((el,k)=>{if(!one)return[k/letters.length,(k+1)/letters.length];const b=el.getBoundingClientRect();return[b.left/W,b.right/W]});
 };
 function paint(p){
-  // full at the very start, so the loop fades back instead of snapping
-  const dim=`color-mix(in srgb,var(--fg) ${(p<.05?100-76*p/.05:24).toFixed(1)}%,transparent)`;
+  // what the playhead has not reached yet: nothing, or the last of the name fading out after a loop
+  const dim=`color-mix(in srgb,var(--fg) ${(rest*100).toFixed(1)}%,transparent)`;
   letters.forEach((el,k)=>{const [l,r]=box[k], t=(p-l)/(r-l)*100;
     el.style.backgroundImage=`linear-gradient(90deg,var(--fg) ${(t-1.2/(r-l)).toFixed(1)}%,${dim} ${t.toFixed(1)}%)`});
   const W=$('track').offsetWidth, x=p*W;
@@ -297,11 +297,16 @@ const play=()=>reel.play().catch(()=>{});
 const label=()=>{$('pp').textContent=want?'Pause':'Play'};
 // the video clock ticks only 25-30 times a second; glide between its ticks
 let soft=0, t0=0;
+// rest: how much of the unrevealed name shows. If the reel cannot play (reduced motion, battery saver, slow network) the whole name stays readable.
+let rest=calm?1:0, ran=calm;
+reel.addEventListener('playing',()=>{ran=true});
+if(!calm)setTimeout(()=>{if(!ran)rest=1},3000);
 function tick(now=0){
   const dt=Math.min(.5,(now-t0)/1000); t0=now;
   if(seen&&!$('dlg').open){
     if(!reel.paused&&reel.readyState>2)soft+=dt/(reel.duration||22.1);
-    const v=at(), gap=v-soft; soft=Math.abs(gap)>.5?v:soft+gap*(1-Math.exp(-dt*(Math.abs(gap)>.02?10:3)));
+    const v=at(), gap=v-soft; if(gap<-.5&&v<.1)rest=1; else if(ran&&!reel.paused)rest=Math.max(0,rest-dt/.7);
+    soft=Math.abs(gap)>.5?v:soft+gap*(1-Math.exp(-dt*(Math.abs(gap)>.02?10:3)));
     const p=Math.min(.999,Math.max(0,soft)); paint(p);
     if(!one&&want&&!touching){const m=tl.scrollWidth-tl.clientWidth;tl.scrollLeft=Math.max(0,Math.min(m,p*tl.scrollWidth-tl.clientWidth/2))}
   }
